@@ -23,7 +23,9 @@ check for a new build:
    If they decline, do not ask again for the same APK in this conversation.
 5. After approval, package it:
    - copy `app-release.apk` to `releases/v<versionName>/AIcalc.apk`;
-   - copy the release notes to `releases/v<versionName>/release-notes.md`;
+   - copy the release notes to `releases/v<versionName>/release-notes.md`. GitHub shows the
+     release title above the notes, so the notes must not start with a `#` title line; if the
+     source file has one, leave it out of the copy and use its text as the release title;
    - write `releases/v<versionName>/build-info.json` with `versionName`, `versionCode`,
      `applicationId`, `apkBytes`, `sha256` (of the APK, lowercase hex) and `packagedAt`
      (ISO 8601 with the Africa/Lagos offset);
@@ -48,7 +50,7 @@ Then ask: **"Publish AI calc <versionName> now?"** Only after a clear yes, run f
 git add .
 git commit -m "Release v<versionName>"
 git push
-gh release create v<versionName> releases/v<versionName>/AIcalc.apk --repo ALEXeddy19/aicalc-releases --title "AI calc <versionName>" --notes-file releases/v<versionName>/release-notes.md --latest
+gh release create v<versionName> releases/v<versionName>/AIcalc.apk --repo ALEXeddy19/aicalc-releases --title "AI calc <versionName> — <one-line summary>" --notes-file releases/v<versionName>/release-notes.md --latest
 ```
 
 Afterwards:

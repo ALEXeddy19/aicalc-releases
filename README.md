@@ -18,7 +18,7 @@ Download button always serves the newest one, and the website shows no list of o
 
 | Version | Status | Date | Notes |
 |---|---|---|---|
-| 1.0.1 | Prepared | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
+| 1.0.1 | Published | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
 
 Status values: **Prepared** (packaged, not yet on GitHub), **Published** (the current version),
 **Retired** (replaced by a newer version and no longer supported).
