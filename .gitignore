@@ -1,0 +1,3 @@
+# APK files are uploaded to GitHub Releases, never committed: binaries would bloat the history.
+*.apk
+*.aab
