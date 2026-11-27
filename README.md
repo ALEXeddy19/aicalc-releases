@@ -1,20 +1,38 @@
 # AI calc releases
 
-Every published version of **AI calc**, the exact, high-precision scientific calculator for
-Android by Ajirix Technologies.
+Releases of **AI calc**, the exact, high-precision scientific calculator for Android by Ajirix
+Technologies.
+
+**Only the newest version is supported.** When an update is published, installed copies are
+told to update, and older versions can be blocked from use (see *Retiring old versions* below).
+Older releases stay here only as a record; the website never offers them.
 
 **Download the newest version:**
 <https://github.com/ALEXeddy19/aicalc-releases/releases/latest/download/AIcalc.apk>
 
 This repository holds release notes and build details only. The APK files themselves are attached
 to each [GitHub release](https://github.com/ALEXeddy19/aicalc-releases/releases). The website's
-Download button always serves the newest one.
+Download button always serves the newest one, and the website shows no list of older versions.
 
 ## Versions
 
 | Version | Status | Date | Notes |
 |---|---|---|---|
 | 1.0.1 | Prepared | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
+
+Status values: **Prepared** (packaged, not yet on GitHub), **Published** (the current version),
+**Retired** (replaced by a newer version and no longer supported).
+
+## Retiring old versions
+
+Publishing a new version retires the previous one:
+
+1. Its README row changes from **Published** to **Retired**.
+2. Its local `AIcalc.apk` is deleted from `releases/v<old>/` (the release notes and
+   `build-info.json` stay as a record; the GitHub release and tag are never deleted).
+3. An `update` message in Supabase tells installed copies to update. Use mode `prompt` for a
+   normal update, or `blocking` to make every older version unusable until it is updated
+   (see `AIcalc/docs/REMOTE_MESSAGES.md`).
 
 ## Folder layout
 
@@ -24,9 +42,10 @@ releases/
     AIcalc.apk          the signed APK (not committed; uploaded to the GitHub release)
     release-notes.md    the text shown on the GitHub release
     build-info.json     version, size, SHA-256 fingerprint and date of the packaged APK
-
-The AI asks before packaging a new build and asks again before publishing it.
 ```
+
+Only the current version folder holds an `AIcalc.apk`. The AI asks before packaging a new build
+and asks again before publishing it.
 
 ## One-time setup on a new computer
 

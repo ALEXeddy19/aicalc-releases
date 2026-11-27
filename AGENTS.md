@@ -51,9 +51,19 @@ git push
 gh release create v<versionName> releases/v<versionName>/AIcalc.apk --repo ALEXeddy19/aicalc-releases --title "AI calc <versionName>" --notes-file releases/v<versionName>/release-notes.md --latest
 ```
 
-Afterwards change the README row to **Published** with the date, commit and push that change, and
-remind the user to update "What's new" in the website (`lib/content/home.ts` in the Next.js
-project) and to add an `update` message in Supabase (see `AIcalc/docs/REMOTE_MESSAGES.md`).
+Afterwards:
+
+1. Change the new version's README row to **Published** with the date.
+2. Retire the previous version: change its row from **Published** to **Retired** and delete its
+   local `releases/v<old>/AIcalc.apk` (keep its `release-notes.md` and `build-info.json`). Never
+   delete or edit its GitHub release or tag.
+3. Commit and push those changes.
+4. Ask the user whether the update should be optional (`prompt`) or required for everyone on an
+   older version (`blocking`), and give them the matching Supabase `update` message from
+   `AIcalc/docs/REMOTE_MESSAGES.md` with the new versionCode filled in.
+
+Then remind the user to update "What's new" in the website (`lib/content/home.ts` in the Next.js
+project at `C:\Users\AJIR S. SUCCESS\Visual Studio Projects\AI-calc website`) if they have not added the Supabase message yet.
 
 If `git` or `gh` is missing or not signed in, do not improvise another upload route: give the user
 the manual steps from `AIcalc/docs/RELEASING.md`, using the files already packaged here.
@@ -61,5 +71,7 @@ the manual steps from `AIcalc/docs/RELEASING.md`, using the files already packag
 ## 3. General
 
 - Never commit APK files (they are ignored by `.gitignore`).
-- Never delete or rewrite a published version folder, tag or release.
+- Only the newest version is supported. Never offer or link to an older version anywhere.
+- Never delete or rewrite a GitHub release or tag, or the notes and build info of any version.
+  The only file removed from an old version folder is its local `AIcalc.apk`, when it is retired.
 - Keep this folder clean: only `README.md`, `AGENTS.md`, `.gitignore` and `releases/`.
