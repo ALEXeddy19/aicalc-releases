@@ -1,0 +1,36 @@
+# Rebuilds the AI calc website whenever a release is published here.
+#
+# The website copies the newest AIcalc.apk from this repository's latest release while it builds
+# and serves it from its own address, so it must be rebuilt after every release.
+#
+# One-time setup:
+#   1. Netlify → the AI calc site → Site configuration → Build & deploy → Continuous deployment →
+#      Build hooks → Add build hook. Name it "aicalc-releases", branch "main", then copy the URL.
+#   2. GitHub → ALEXeddy19/aicalc-releases → Settings → Secrets and variables → Actions →
+#      New repository secret. Name: NETLIFY_BUILD_HOOK, value: the URL from step 1.
+#
+# It can also be run by hand: Actions → Rebuild website → Run workflow.
+
+name: Rebuild website
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::The NETLIFY_BUILD_HOOK secret is not set (see the top of this file)."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+          echo "Netlify rebuild requested."

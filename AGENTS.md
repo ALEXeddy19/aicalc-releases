@@ -39,10 +39,11 @@ Packaging approval does not cover publishing. Never commit, push, tag or create 
 without a separate, explicit approval in the current conversation. After packaging, show the
 user:
 
-- the version and tag (`v<versionName>`), the APK size and SHA-256;
+- the version and tag (`v<versionName>`; a tag without the `v` also works), the APK size and SHA-256;
 - the first lines of the release notes;
 - exactly what will happen: a commit and push to `ALEXeddy19/aicalc-releases`, then a public
-  GitHub release with `AIcalc.apk` attached, which the website starts serving within 10 minutes.
+  GitHub release with `AIcalc.apk` attached. Publishing triggers `.github/workflows/rebuild-website.yml`,
+  which rebuilds the website; the site serves the new APK from its own address a few minutes later.
 
 Then ask: **"Publish AI calc <versionName> now?"** Only after a clear yes, run from this folder:
 
@@ -76,4 +77,5 @@ the manual steps from `AIcalc/docs/RELEASING.md`, using the files already packag
 - Only the newest version is supported. Never offer or link to an older version anywhere.
 - Never delete or rewrite a GitHub release or tag, or the notes and build info of any version.
   The only file removed from an old version folder is its local `AIcalc.apk`, when it is retired.
-- Keep this folder clean: only `README.md`, `AGENTS.md`, `.gitignore` and `releases/`.
+- Keep this folder clean: only `README.md`, `AGENTS.md`, `.gitignore`, `.github/workflows/` and
+  `releases/`.

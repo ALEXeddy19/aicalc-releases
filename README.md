@@ -14,12 +14,17 @@ This repository holds release notes and build details only. The APK files themse
 to each [GitHub release](https://github.com/ALEXeddy19/aicalc-releases/releases). The website's
 Download button always serves the newest one, and the website shows no list of older versions.
 
+Publishing a release runs `.github/workflows/rebuild-website.yml`, which rebuilds the website
+through a Netlify build hook; the site copies the newest `AIcalc.apk` during that build and
+serves it from its own address. The workflow needs the repository secret `NETLIFY_BUILD_HOOK`
+(setup steps are at the top of the workflow file).
+
 ## Versions
 
 | Version | Status | Date | Notes |
 |---|---|---|---|
-| 1.0.2 | Prepared | 5 Dec 2026 | [Release notes](releases/v1.0.2/release-notes.md) |
-| 1.0.1 | Published | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
+| 1.0.2 | Published | 5 Dec 2026 | [Release notes](releases/v1.0.2/release-notes.md) |
+| 1.0.1 | Retired | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
 
 Status values: **Prepared** (packaged, not yet on GitHub), **Published** (the current version),
 **Retired** (replaced by a newer version and no longer supported).
@@ -39,7 +44,8 @@ Publishing a new version retires the previous one:
 
 ```
 releases/
-  v1.0.1/
+  README.md             what the version folders are
+  v<version>/
     AIcalc.apk          the signed APK (not committed; uploaded to the GitHub release)
     release-notes.md    the text shown on the GitHub release
     build-info.json     version, size, SHA-256 fingerprint and date of the packaged APK
@@ -48,18 +54,23 @@ releases/
 Only the current version folder holds an `AIcalc.apk`. The AI asks before packaging a new build
 and asks again before publishing it.
 
-## One-time setup on a new computer
+## Working copy
 
-1. On GitHub create the **public** repository `ALEXeddy19/aicalc-releases` **without** a README.
-2. In this folder run:
-   ```
-   git init -b main
-   git remote add origin https://github.com/ALEXeddy19/aicalc-releases.git
-   git add .
-   git commit -m "Set up the releases repository"
-   git push -u origin main
-   ```
-3. Install the GitHub CLI (<https://cli.github.com>) and sign in once with `gh auth login`.
+The local copy lives at `C:\Flutter\FlutterProjects\aicalc-releases`; the app's release
+process (`AIcalc/docs/RELEASING.md`) and `AGENTS.md` both expect it there.
+
+On a new computer:
+
+```
+cd C:\Flutter\FlutterProjects
+git clone https://github.com/ALEXeddy19/aicalc-releases.git
+```
+
+Then install the GitHub CLI (<https://cli.github.com>) and sign in once with `gh auth login`.
+
+If the `NETLIFY_BUILD_HOOK` secret is not set, the workflow fails with a message; rebuild the
+website by hand after publishing (Netlify → Deploys → Trigger deploy) or run the workflow again
+once the secret is set (Actions → Rebuild website → Run workflow).
 
 ---
 
