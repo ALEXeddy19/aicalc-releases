@@ -23,8 +23,8 @@ serves it from its own address. The workflow needs the repository secret `NETLIF
 
 | Version | Status | Date | Notes |
 |---|---|---|---|
-| 1.1 | Prepared | 20 Dec 2026 | [Release notes](releases/v1.1/release-notes.md) |
-| 1.0.2 | Published | 5 Dec 2026 | [Release notes](releases/v1.0.2/release-notes.md) |
+| 1.1 | Published | 20 Dec 2026 | [Release notes](releases/v1.1/release-notes.md) |
+| 1.0.2 | Retired | 5 Dec 2026 | [Release notes](releases/v1.0.2/release-notes.md) |
 | 1.0.1 | Retired | 27 Nov 2026 | [Release notes](releases/v1.0.1/release-notes.md) |
 
 Status values: **Prepared** (packaged, not yet on GitHub), **Published** (the current version),
